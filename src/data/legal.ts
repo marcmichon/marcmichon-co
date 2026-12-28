@@ -13,7 +13,7 @@ export const LEGAL = {
 		phone: '+1 650 319 8930',
 	},
 
-	// À renseigner lorsque Brevo (ou un autre prestataire) est définitivement choisi.
+	// Prestataire utilisé pour l'envoi du Carnet de Terrain.
 	newsletterProvider: {
 		name: 'Brevo SAS',
 		country: 'France',
