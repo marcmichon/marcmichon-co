@@ -1,0 +1,392 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'La cybersécurité est-elle devenue trop compliquée pour être efficace ?';
+const description = 'Nous multiplions les outils et les contrôles de sécurité. Mais comprenons-nous encore suffisamment les systèmes que nous avons construits ?';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <BaseHead title={`${title} | Réflexions | Marc Michon`} description={description} />
+  </head>
+  <body>
+    <Header />
+
+    <main class="article-page">
+      <nav class="fil" aria-label="Fil d’Ariane">
+        <a href="/reflexions/">Réflexions</a>
+        <span aria-hidden="true">/</span>
+        <span>Cybersécurité · Complexité</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="rubrique">RÉFLEXION 003 <span aria-hidden="true">·</span> CYBERSÉCURITÉ &amp; COMPLEXITÉ</p>
+        <h1>{title}</h1>
+        <p class="chapo">À force d'ajouter des protections, avons-nous rendu nos environnements plus sûrs… ou simplement plus difficiles à comprendre ?</p>
+        <div class="meta">
+          <span>Marc Michon</span>
+          <span aria-hidden="true">·</span>
+          <span>Lecture : environ 12 min</span>
+          <span aria-hidden="true">·</span>
+          <span>Décembre 2026</span>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        <article class="prose">
+          <p class="lead">Il y a des moments où je regarde tout ce qu'on a mis en place pour sécuriser nos systèmes d'information et où je me demande si on n'en a pas fait un peu trop.</p>
+          <p>Pas trop en matière de sécurité. Ce serait un raccourci.</p>
+          <p>Mais trop en matière de complexité.</p>
+          <p>Aujourd'hui, dans une entreprise, on peut retrouver des firewalls, des EDR, des solutions de gestion des vulnérabilités, des bastions, des SIEM, des outils de supervision, des plateformes de gestion des identités, des solutions de contrôle des accès et tout un tas d'autres mécanismes plus ou moins spécialisés.</p>
+          <p>Et je suis le premier à défendre leur utilité.</p>
+          <p>C'est d'ailleurs une bonne partie de mon métier.</p>
+          <p>Sauf qu'il y a parfois un truc assez amusant.</p>
+          <p>On dispose de tous ces outils pour mieux comprendre, surveiller et protéger notre environnement. Et quand quelque chose ne fonctionne pas, on passe un temps fou à comprendre lequel de ces outils intervient, ce qu'il contrôle et pourquoi il ne raconte pas exactement la même chose que son voisin.</p>
+          <p>Une application ne répond plus ?</p>
+          <p>Est-ce le firewall ? Le proxy ? Le DNS ? Le bastion ? Un problème d'authentification ? Un certificat ? Une règle qui a été modifiée il y a six mois ?</p>
+          <p>Et évidemment, tout le monde commence par expliquer que de son côté, tout fonctionne.</p>
+          <p>Classique.</p>
+          <p>Mais ce qui m'intéresse, ce n'est pas tant de savoir quel outil est responsable.</p>
+          <p>C'est de comprendre comment on en est arrivé à une situation où nous avons parfois besoin de plusieurs heures, de trois équipes et d'une bonne dose de patience pour expliquer le fonctionnement d'un accès que nous avons nous-mêmes mis en place.</p>
+          <h2 id="nouvelle-couche">À chaque problème, sa nouvelle couche</h2>
+          <p>L'informatique a toujours fonctionné un peu comme ça.</p>
+          <p>On construit quelque chose, on le fait évoluer, on remplace certaines briques et on en conserve d'autres parce qu'elles fonctionnent encore.</p>
+          <p>Normal.</p>
+          <p>On ne va pas reconstruire tout un système d'information à chaque nouvelle version d'un produit.</p>
+          <p>Mais avec le temps, ça produit des choses assez curieuses.</p>
+          <p>Un nouvel outil arrive pour remplacer l'ancien. Sauf que l'ancien ne disparaît pas immédiatement.</p>
+          <p>Une nouvelle politique de sécurité est définie. Mais les exceptions précédentes sont toujours là.</p>
+          <p>On déploie une nouvelle solution de gestion des accès. Pourtant, certains comptes historiques continuent leur petite vie tranquillement.</p>
+          <p>Et je ne parle même pas des objets réseau créés pour une migration temporaire et que l'on retrouve plusieurs années plus tard.</p>
+          <p>Le fameux temporaire qui a obtenu un CDI.</p>
+          <p>Tout ça peut avoir de très bonnes raisons d'exister.</p>
+          <p>Une migration se fait rarement en un claquement de doigts. Les applications ont leurs contraintes, les équipes ont leurs priorités, les budgets ne sont pas illimités et la production doit continuer à tourner.</p>
+          <p>Je le comprends parfaitement.</p>
+          <p>Ce qui me pose davantage question, c'est notre tendance à toujours ajouter quelque chose pour résoudre un problème, sans forcément revenir sur ce que nous avions déjà ajouté auparavant.</p>
+          <p>On empile.</p>
+          <p>Et souvent, chaque couche a été parfaitement justifiée au moment de sa création.</p>
+          <p>C'est l'ensemble, quelques années plus tard, qui devient beaucoup moins évident à comprendre.</p>
+          <h2 id="consoles">Nous avons des consoles pour tout. Et alors ?</h2>
+          <p>Je trouve l'évolution des outils de cybersécurité assez fascinante.</p>
+          <p>On peut aujourd'hui remonter énormément d'informations sur un système d'information.</p>
+          <p>Les vulnérabilités, les comportements suspects, les flux réseau, les comptes privilégiés, les configurations non conformes, les équipements exposés…</p>
+          <p>Quand je repense aux moyens dont disposaient les équipes informatiques il y a quelques années, le progrès est considérable.</p>
+          <p>Mais j'ai aussi l'impression que nous avons développé une certaine fascination pour les tableaux de bord.</p>
+          <p>Il faut des indicateurs.</p>
+          <p>Des scores.</p>
+          <p>Des graphiques.</p>
+          <p>Du rouge, de l'orange, du vert.</p>
+          <p>Et si possible, beaucoup de vert pour la prochaine réunion.</p>
+          <p>Sauf qu'un tableau de bord vert ne prouve pas nécessairement que tout va bien.</p>
+          <p>Il prouve d'abord que les éléments observés répondent aux critères définis par l'outil.</p>
+          <p>Ce qui est déjà intéressant, mais ce n'est pas exactement la même chose.</p>
+          <p>Un EDR peut afficher 100 % de ses agents opérationnels. Très bien.</p>
+          <p>Mais si des équipements ne sont pas dans son périmètre, ils ne vont évidemment pas apparaître en rouge.</p>
+          <p>Ils n'apparaîtront pas du tout.</p>
+          <p>Une plateforme de gestion des vulnérabilités peut nous annoncer plusieurs milliers de vulnérabilités critiques. C'est une information.</p>
+          <p>Mais avant de se précipiter, encore faut-il savoir sur quels équipements elles se trouvent, dans quelles conditions elles sont exploitables et quelles conséquences elles pourraient réellement avoir.</p>
+          <p>Je ne reproche pas aux outils de faire leur travail.</p>
+          <p>Je trouve même qu'ils le font souvent plutôt bien.</p>
+          <p>Ce qui me dérange davantage, c'est lorsqu'on commence à prendre leurs résultats pour une vision complète de la réalité.</p>
+          <p>Et plus nous multiplions les plateformes, plus nous devons faire l'effort de recouper leurs informations.</p>
+          <p>Parce que chacune observe un morceau du problème.</p>
+          <p>Parfois, elles sont parfaitement complémentaires.</p>
+          <p>Parfois, elles se contredisent.</p>
+          <blockquote class="citation-lecture">Et parfois, elles ont toutes raison, mais ne parlent simplement pas de la même chose.</blockquote>
+          <p>C'est là que l'ingénieur doit reprendre la main.</p>
+          <h2 id="expliquer">Le vrai problème, c'est quand on ne sait plus expliquer ce qu'on a construit</h2>
+          <p>Je n'ai rien contre les architectures complexes.</p>
+          <p>Certaines doivent l'être.</p>
+          <p>Quand on doit sécuriser des milliers d'utilisateurs, plusieurs datacenters, du cloud, des applications historiques et des accès depuis un peu partout, je ne vois pas comment on pourrait tout résoudre avec trois règles firewall et un antivirus.</p>
+          <p>Ce serait plutôt inquiétant.</p>
+          <p>La défense en profondeur a du sens.</p>
+          <p>La segmentation a du sens.</p>
+          <p>Le contrôle des identités et des privilèges a du sens.</p>
+          <p>Mais pour moi, il y a une limite qu'on ne devrait pas franchir : celle où les équipes ne comprennent plus suffisamment les mécanismes qu'elles sont censées exploiter.</p>
+          <p>Prenons un accès d'administration.</p>
+          <p>L'utilisateur s'authentifie auprès d'un fournisseur d'identité, passe éventuellement par un VPN, utilise un bastion, récupère des privilèges et traverse plusieurs contrôles réseau.</p>
+          <p>Très bien.</p>
+          <p>Mais si demain cet accès ne fonctionne plus, savons-nous retrouver rapidement à quel niveau ça bloque ?</p>
+          <p>Et surtout, savons-nous expliquer ce que chacun de ces composants apporte réellement ?</p>
+          <p>Parce que si personne n'est capable de répondre, on risque d'avoir un petit problème le jour où il faudra dépanner tout ça dans l'urgence.</p>
+          <p>Il y a également un autre aspect qui m'intéresse : les dépendances entre les outils de sécurité eux-mêmes.</p>
+          <p>Nous sécurisons une plateforme avec une autre plateforme, dont l'administration dépend parfois d'une troisième.</p>
+          <p>Ce n'est pas forcément mauvais.</p>
+          <p>Mais à un moment, il faut quand même savoir ce qui se passe si l'une d'elles devient indisponible.</p>
+          <p>Sinon, notre belle architecture de sécurité peut se transformer en jeu de dominos.</p>
+          <p>Et personnellement, je préfère découvrir ce genre de choses sur un schéma plutôt qu'à deux heures du matin pendant un incident.</p>
+          <h2 id="responsabilite">Et si nous étions aussi un peu responsables ?</h2>
+          <p>C'est là que la réflexion devient moins confortable.</p>
+          <p>Parce que ce serait facile de dire que les éditeurs multiplient les produits, que les directions veulent des indicateurs et que les entreprises ne prennent jamais le temps de faire du ménage.</p>
+          <p>Tout cela existe.</p>
+          <p>Mais nous, les ingénieurs, nous ne sommes pas complètement innocents non plus.</p>
+          <p>Je m'inclus évidemment dans le lot.</p>
+          <p>Quand on nous demande de sécuriser quelque chose, nous cherchons naturellement à ajouter une protection.</p>
+          <p>Une règle.</p>
+          <p>Un contrôle.</p>
+          <p>Une vérification.</p>
+          <p>Un mécanisme de surveillance.</p>
+          <p>C'est logique. C'est même ce qu'on attend de nous.</p>
+          <p>Mais je me demande si nous avons aussi souvent le réflexe inverse.</p>
+          <p>Celui de regarder ce que nous pourrions enlever.</p>
+          <p>Pas supprimer pour supprimer, évidemment.</p>
+          <p>Mais identifier ce qui ne sert plus, ce qui fait doublon, ce qui complique inutilement l'exploitation ou ce qui n'a plus de raison d'être.</p>
+          <p>Et ça, curieusement, c'est parfois beaucoup plus difficile.</p>
+          <p>Ajouter une règle, on sait faire.</p>
+          <p>Prouver qu'on peut la supprimer sans rien casser, c'est une autre histoire.</p>
+          <p>Même chose pour une plateforme.</p>
+          <p>Il est relativement facile d'expliquer qu'une nouvelle solution apportera davantage de visibilité.</p>
+          <p>Il est beaucoup plus compliqué de démontrer que l'on pourra retirer une partie de l'existant après son déploiement.</p>
+          <p>Parce que pour retirer quelque chose, il faut déjà savoir précisément à quoi cela sert.</p>
+          <p>Et c'est peut-être là que nous touchons au vrai sujet.</p>
+          <div class="point-cle"><span>LE PARADOXE CENTRAL</span><strong>La complexité n'est pas seulement ce que nous ajoutons. C'est aussi tout ce que nous n'osons plus retirer parce que nous ne le comprenons plus suffisamment.</strong></div>
+          <h2 id="exploitation">Il y a aussi ceux qui doivent faire fonctionner tout ça</h2>
+          <p>Un point me semble souvent sous-estimé dans les projets de cybersécurité : l'exploitation.</p>
+          <p>Pendant un projet, on travaille sur les fonctionnalités, les architectures, les exigences de sécurité, les intégrations et les tests.</p>
+          <p>On produit de la documentation.</p>
+          <p>On présente la solution.</p>
+          <p>Puis vient le moment où elle doit fonctionner au quotidien.</p>
+          <p>Et là, ce ne sont pas forcément les personnes qui ont imaginé l'architecture qui vont devoir la maintenir.</p>
+          <p>Il faudra gérer les changements, les incidents, les montées de version, les nouveaux besoins et parfois les petites surprises laissées par les projets précédents.</p>
+          <p>Je trouve qu'on parle beaucoup de la sécurité apportée par une solution et pas toujours assez de sa capacité à rester exploitable dans cinq ans.</p>
+          <p>Une plateforme peut être excellente techniquement.</p>
+          <p>Mais si chaque évolution exige trois jours d'analyse parce que personne ne maîtrise les dépendances, il y a quelque chose qui ne va pas.</p>
+          <p>Et si l'on doit systématiquement rappeler la personne qui a réalisé l'intégration pour comprendre pourquoi tel paramètre existe, ce n'est pas très rassurant non plus.</p>
+          <p>Je connais l'intérêt de la documentation.</p>
+          <p>Mais je sais aussi qu'entre la documentation écrite pendant un projet et la réalité d'une plateforme qui a évolué pendant plusieurs années, il peut y avoir quelques différences.</p>
+          <p>Disons que la documentation n'a pas toujours reçu toutes les invitations aux changements.</p>
+          <p>C'est aussi pour cette raison que je préfère une architecture que plusieurs personnes peuvent comprendre, maintenir et faire évoluer à une construction extraordinairement sophistiquée dont un seul ingénieur possède le mode d'emploi.</p>
+          <p>Même si cette dernière est très impressionnante sur un PowerPoint.</p>
+          <h2 id="simplifier">Simplifier, d'accord. Mais simplifier quoi ?</h2>
+          <p>Il serait tentant de conclure qu'il faut moins d'outils.</p>
+          <p>Je ne suis pas certain que ce soit la bonne réponse.</p>
+          <p>Cinq plateformes bien intégrées peuvent parfaitement fonctionner ensemble.</p>
+          <blockquote class="citation-lecture">Une seule plateforme mal conçue peut devenir un cauchemar.</blockquote>
+          <p>Et concentrer toutes les fonctions de sécurité chez un même fournisseur peut également créer de nouvelles dépendances.</p>
+          <p>Donc non, je ne crois pas beaucoup au discours consistant à dire qu'il suffirait de réduire le nombre de consoles pour résoudre le problème.</p>
+          <p>Ce serait trop simple.</p>
+          <p>En revanche, j'aimerais qu'on s'intéresse davantage à la cohérence de l'ensemble.</p>
+          <p>Est-ce que les responsabilités sont claires ?</p>
+          <p>Est-ce qu'on sait quel outil fait autorité sur une information ?</p>
+          <p>Est-ce qu'un contrôle apporte réellement quelque chose de plus ?</p>
+          <p>Est-ce qu'une modification peut être comprise et testée sans devoir reconstituer toute l'histoire de l'infrastructure ?</p>
+          <p>Et quand on ajoute une protection, est-ce qu'on pense aussi à son exploitation future ?</p>
+          <p>Ce ne sont pas des questions révolutionnaires.</p>
+          <p>Ce sont même des questions assez basiques d'ingénierie.</p>
+          <p>Mais j'ai parfois l'impression qu'elles passent derrière la course aux nouvelles fonctionnalités.</p>
+          <p>Il faut dire qu'une démonstration de produit avec une jolie interface et quelques graphiques animés est généralement plus séduisante qu'une réunion consacrée au nettoyage des anciennes configurations.</p>
+          <p>Pourtant, je ne suis pas convaincu que la deuxième soit moins utile que la première.</p>
+          <h2 id="mesurer">On mesure beaucoup de choses. Peut-être pas toujours les bonnes.</h2>
+          <p>Autre sujet qui me travaille : notre manière de mesurer la sécurité.</p>
+          <p>Nous savons compter les vulnérabilités, les alertes, les équipements protégés et les incidents traités.</p>
+          <p>C'est utile.</p>
+          <p>Mais combien d'organisations mesurent le temps nécessaire pour comprendre une décision de sécurité ?</p>
+          <p>Combien de temps pour retrouver pourquoi un flux est autorisé ?</p>
+          <p>Pour savoir qui possède réellement un privilège ?</p>
+          <p>Pour déterminer si un équipement est couvert par l'ensemble des contrôles attendus ?</p>
+          <p>Pour expliquer pourquoi deux outils donnent des résultats différents ?</p>
+          <p>Ce ne sont pas forcément des indicateurs que l'on retrouve dans les présentations de comité.</p>
+          <p>Pourtant, ils me semblent assez révélateurs.</p>
+          <p>Si une équipe passe deux jours à comprendre une configuration avant de pouvoir intervenir dessus, ce temps a un coût.</p>
+          <p>Si un incident mobilise plusieurs équipes uniquement parce que personne ne connaît les interactions entre les plateformes, ce n'est pas seulement un problème d'organisation.</p>
+          <p>C'est aussi un problème de conception et de maîtrise technique.</p>
+          <p>Et si nous sommes incapables de modifier un dispositif sans craindre de provoquer des effets de bord imprévisibles, il faut peut-être commencer à s'interroger sur sa maintenabilité.</p>
+          <p>Finalement, une architecture de sécurité devrait aussi pouvoir être évaluée sur sa capacité à être comprise, dépannée et modifiée.</p>
+          <p>Ce n'est pas aussi spectaculaire qu'un nouveau moteur de détection.</p>
+          <p>Mais à mon avis, ça compte énormément.</p>
+          <h2 id="conclusion">Alors, est-ce qu'on en fait trop ?</h2>
+          <p>Je n'ai pas de réponse définitive.</p>
+          <p>Et je ne pense pas qu'il existe un nombre idéal d'outils ou de contrôles au-delà duquel la cybersécurité deviendrait inefficace.</p>
+          <p>Tout dépend de ce qu'on cherche à protéger, de l'environnement et des risques.</p>
+          <p>Mais je suis convaincu d'une chose : nous devrions nous méfier de la complexité que nous ne maîtrisons plus.</p>
+          <p>Pas de la complexité tout court.</p>
+          <p>Celle qui s'est accumulée au fil des projets, des migrations, des exceptions et des décisions que plus personne ne sait vraiment expliquer.</p>
+          <p>Nous avons énormément progressé dans notre capacité à détecter, surveiller et contrôler.</p>
+          <p>C'est une excellente chose.</p>
+          <p>Mais peut-être devrions-nous consacrer un peu plus d'énergie à comprendre et à entretenir l'ensemble de ce que nous avons construit.</p>
+          <p>Et accepter, de temps en temps, que la meilleure amélioration ne consiste pas forcément à ajouter quelque chose.</p>
+          <p>Elle peut aussi consister à remettre de l'ordre.</p>
+          <p>Ou simplement à se poser la question : pourquoi ce truc existe encore ?</p>
+          <p>On a développé des outils capables de nous expliquer en quelques secondes ce qui se passe sur des milliers de machines.</p>
+          <p>Mais pour comprendre pourquoi une règle existe, qui l'a créée ou quel composant décide réellement d'autoriser un accès, il faut parfois retrouver un ticket vieux de cinq ans.</p>
+          <p>Alors non, je ne pense pas qu'il faille nécessairement moins de sécurité.</p>
+          <p>Je pense surtout qu'il faudrait s'assurer de comprendre celle que nous avons déjà.</p>
+          <p class="finale"><strong>Et si, avant de nous demander ce que nous allons installer ensuite, nous commencions par nous demander ce que nous maîtrisons vraiment aujourd'hui ?</strong></p>
+        </article>
+
+        <aside class="aside" aria-label="À propos de cette réflexion">
+          <div class="aside-card aside-card--dark">
+            <p class="aside-label">LE POINT DE DÉPART</p>
+            <p>Quand la multiplication des contrôles finit-elle par compliquer notre capacité à les comprendre ?</p>
+            <div class="aside-rule" aria-hidden="true"></div>
+            <p class="aside-small">Une réflexion personnelle, pas un plaidoyer pour désinstaller les protections.</p>
+          </div>
+          <nav class="aside-card aside-card--navigation" aria-label="Dans cette réflexion">
+            <p class="aside-label">AU FIL DE LA RÉFLEXION</p>
+            <a href="#nouvelle-couche">À chaque problème, sa nouvelle couche</a>
+            <a href="#consoles">Des consoles pour tout</a>
+            <a href="#expliquer">Comprendre ce qu'on construit</a>
+            <a href="#responsabilite">Notre part de responsabilité</a>
+            <a href="#exploitation">La réalité de l'exploitation</a>
+            <a href="#simplifier">Simplifier, mais quoi ?</a>
+            <a href="#mesurer">Ce qu'on ne mesure pas</a>
+            <a href="#conclusion">Alors, est-ce qu'on en fait trop ?</a>
+          </nav>
+        </aside>
+      </div>
+
+      <nav class="retour" aria-label="Retour aux réflexions"><a href="/reflexions/">← Revenir à toutes les réflexions</a></nav>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  /* RÉFLEXION 003 : la trame de RÉFLEXION 002, plus de contraste et un accent émeraude. */
+  :global(body) {
+    background: linear-gradient(180deg, #f3f7fc 0%, #e8f0f8 65%, #e7eef6 100%);
+  }
+  .article-page {
+    --accent: #047857;
+    width: min(1140px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 3rem 0 5rem;
+  }
+  .fil { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; color: #64748b; font-size: .82rem; margin-bottom: 2.25rem; }
+  .fil a, .retour a { color: #047857; text-decoration: none; font-weight: 750; }
+  .fil a:hover, .retour a:hover { text-decoration: underline; }
+  .article-head {
+    width: 100%; margin: 0 0 2.5rem;
+    padding: clamp(2rem, 5vw, 4.3rem);
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(16, 185, 129, .20), transparent 49%),
+      radial-gradient(circle at 0% 100%, rgba(37, 99, 235, .19), transparent 50%),
+      linear-gradient(125deg, #020817, #0d244a);
+    box-shadow: 0 24px 55px rgba(2, 8, 23, .13);
+    border-top: 3px solid #10b981;
+  }
+  .rubrique { margin: 0 0 1rem; font-size: .73rem; font-weight: 850; letter-spacing: .10em; color: #86efac; }
+  .rubrique span { color: #7dd3c1; padding: 0 .25rem; }
+  .article-head h1 { margin: 0 0 1.4rem; font-size: clamp(2.25rem, 5.8vw, 4.25rem); line-height: 1.12; letter-spacing: -.055em; color: #fff; max-width: 980px; font-weight: 900; }
+  .chapo { margin: 0; color: #d3e2ef; max-width: 800px; font-size: clamp(1.05rem, 2.1vw, 1.26rem); line-height: 1.65; }
+  .meta { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.45rem; font-size: .79rem; color: #b7c8db; }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 735px) minmax(180px, 1fr);
+    gap: clamp(1.4rem, 3.2vw, 3rem);
+    align-items: start;
+  }
+  /* Une vraie surface de lecture teintée : le texte ne flotte plus sur du blanc. */
+  .prose {
+    min-width: 0;
+    padding: clamp(1.35rem, 3.25vw, 2.6rem);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #f6f9ff, #eef5fd 54%, #f5f9ff);
+    border: 1px solid #d5e4f2;
+    box-shadow: 0 16px 42px rgba(18, 49, 90, .055);
+    color: #253246;
+    font-size: 1.035rem;
+    line-height: 1.84;
+  }
+  .prose p { margin: 0 0 1.35rem; }
+  .prose .lead { font-size: 1.25rem; line-height: 1.7; font-weight: 700; color: #0f172a; }
+  .prose h2 {
+    scroll-margin-top: 1.5rem;
+    font-size: clamp(1.22rem, 2vw, 1.52rem);
+    line-height: 1.3;
+    letter-spacing: -.032em;
+    font-weight: 800;
+    color: #102b3e;
+    margin: 3rem -.55rem 1.55rem;
+    padding: .95rem 1.15rem;
+    background: linear-gradient(110deg, #deeee9 0%, #e8f2f8 70%, #f4f8ff 100%);
+    border: 1px solid #d2e5e3;
+    border-left: 4px solid #059669;
+    border-radius: 12px;
+  }
+  .prose blockquote.citation-lecture {
+    margin: 2.4rem 0 2.7rem;
+    padding: 1.3rem 1.55rem;
+    border-left: 4px solid #059669;
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(115deg, #dcefe9, #eaf3ff);
+    color: #134a47;
+    font-size: clamp(1.08rem, 1.7vw, 1.2rem);
+    font-weight: 750;
+    line-height: 1.62;
+  }
+  .prose a { color: #047857; text-underline-offset: 3px; }
+  .prose a:hover { color: #065f46; }
+  .point-cle {
+    margin: 2.5rem 0 2.8rem;
+    padding: 1.65rem 1.75rem;
+    border-radius: 16px;
+    background: radial-gradient(circle at 100% 0%, rgba(16,185,129,.22), transparent 48%), linear-gradient(125deg, #07152c, #15356a);
+    border-top: 3px solid #10b981;
+    color: white;
+    box-shadow: 0 15px 26px rgba(15, 23, 42, .12);
+  }
+  .point-cle span { display: block; color: #86efac; letter-spacing: .11em; font-size: .72rem; font-weight: 800; margin-bottom: .6rem; }
+  .point-cle strong { display: block; line-height: 1.5; font-size: clamp(1.15rem, 2vw, 1.45rem); }
+  .finale {
+    margin-top: 2rem !important;
+    padding: 1.3rem 1.5rem;
+    border-left: 4px solid #047857;
+    background: #e0eee9;
+    border-radius: 0 12px 12px 0;
+    color: #103f36;
+    line-height: 1.6;
+  }
+  .aside { display: grid; gap: 1rem; position: sticky; top: 1.5rem; }
+  .aside-card { border-radius: 16px; padding: 1.4rem; font-size: .86rem; line-height: 1.65; }
+  .aside-card p { margin: 0; }
+  .aside-label { font-size: .68rem; font-weight: 850; letter-spacing: .095em; margin-bottom: .85rem !important; }
+  .aside-card--dark {
+    background: radial-gradient(circle at top right, rgba(16,185,129,.18), transparent 70%), linear-gradient(140deg, #07162f, #14345a);
+    color: #e0e9f4;
+    border: 1px solid #1f4469;
+    box-shadow: 0 18px 34px rgba(2, 8, 23, .12);
+  }
+  .aside-card--dark .aside-label { color: #86efac; }
+  .aside-rule { height: 1px; background: rgba(165, 206, 232, .25); margin: 1.05rem 0; }
+  .aside-card--dark .aside-small { color: #bdd2e5; font-size: .79rem; }
+  .aside-card--navigation {
+    display: grid;
+    gap: .1rem;
+    background: #e1ecef;
+    border: 1px solid #c9dfe0;
+    color: #23475c;
+  }
+  .aside-card--navigation .aside-label { color: #047857; }
+  .aside-card--navigation a {
+    display: block;
+    text-decoration: none;
+    color: #25415c;
+    padding: .44rem .1rem .44rem .8rem;
+    font-size: .81rem;
+    line-height: 1.35;
+    border-left: 2px solid #acd6c8;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .aside-card--navigation a:hover,
+  .aside-card--navigation a:focus-visible { color: #065f46; border-color: #059669; background: #d4e9e2; border-radius: 0 6px 6px 0; }
+  .retour { margin-top: 2.7rem; }
+  @media (max-width: 840px) {
+    .article-layout { grid-template-columns: 1fr; }
+    .aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .article-page { width: calc(100% - 2rem); padding: 2rem 0 3rem; }
+    .article-head { padding: 1.6rem; border-radius: 20px; margin-bottom: 2rem; }
+    .aside { grid-template-columns: 1fr; }
+    .prose { padding: 1.1rem; font-size: 1rem; line-height: 1.78; }
+    .prose h2 { padding: .85rem 1rem; margin-top: 2.4rem; border-radius: 10px; }
+    .point-cle { padding: 1.2rem; }
+  }
+</style>
