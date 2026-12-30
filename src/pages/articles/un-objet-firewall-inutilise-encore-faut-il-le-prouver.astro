@@ -1,0 +1,308 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ArticleHero from '../../components/article/ArticleHero.astro';
+import ArticleLayout from '../../components/article/ArticleLayout.astro';
+import RelatedArticles from '../../components/article/RelatedArticles.astro';
+import ArticleQuote from '../../components/article/ArticleQuote.astro';
+import TerrainNote from '../../components/article/TerrainNote.astro';
+import CarnetCTA from '../../components/article/CarnetCTA.astro';
+import { SITE_TITLE } from '../../consts';
+
+// NOTE015 : visuel validé, à placer dans public/Images/.
+const articleImage = '/Images/note-015-objets-firewall.png';
+
+const title = 'Un objet firewall inutilisé ? Encore faut-il le prouver.';
+const description = "Objets OLD, TEMP, TEST, doublons, absence de ping ou de logs : comment vérifier les références et les dépendances avant de nettoyer une configuration firewall.";
+
+const toc = [
+  { id: 'noms', label: 'OLD, TEMP, TEST… Des noms, pas des preuves' },
+  { id: 'ping-logs', label: 'Un ping sans réponse et zéro log. On supprime ?' },
+  { id: 'references', label: 'Et si on regardait les références ?' },
+  { id: 'nettoyage', label: 'Nettoyer, oui. Jouer à la roulette russe, non.' },
+  { id: 'conclusion', label: 'Ce que j’en retiens' },
+];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <BaseHead
+      title={`${title} | ${SITE_TITLE}`}
+      description={description}
+      image={articleImage}
+      ogType="article"
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <ArticleHero
+        tag="SECURITY PLATFORM ENGINEERING"
+        badgeColor="#7C3AED"
+        badgeBackground="rgba(124,58,237,.12)"
+        title={title}
+        subtitle="OLD, TEMP, TEST : avant de supprimer, encore faut-il comprendre."
+        image={articleImage}
+        readTime="6 min de lecture"
+        level="Intermédiaire"
+        updated="Publié : décembre 2026"
+        technologies={[
+          'Security Platform Engineering',
+          'Firewall Policy',
+          'Palo Alto Panorama',
+          'Objets & règles',
+          'Change Management',
+        ]}
+      />
+
+      <aside class="series-intro" aria-label="Présentation de la série Security Platform Engineering">
+        <span class="series-intro__eyebrow">SECURITY PLATFORM ENGINEERING</span>
+        <p>
+          Cette série s'intéresse à la mise en place et à l'exploitation des contrôles de sécurité :
+          de leur configuration technique à leur application réelle sur le terrain.
+        </p>
+      </aside>
+
+      <ArticleLayout toc={toc}>
+        <p>Il y a des moments où ouvrir une configuration firewall ressemble un peu à une séance d'archéologie.</p>
+        <p>On commence à parcourir les objets et on tombe rapidement sur quelques grands classiques :</p>
+        <p><code>OLD_SERVER</code>, <code>TEMP_MIGRATION</code>, <code>TEST_FW</code>, <code>BACKUP_OLD</code>…</p>
+        <p>Et parfois, le magnifique <code>TEMP_FINAL</code>.</p>
+        <p>Temporaire. Définitif.</p>
+        <p>Fallait oser.</p>
+        <p>
+          Derrière ces noms, on retrouve souvent des années de migrations, de projets, de changements
+          d'architecture et d'ouvertures réalisées dans l'urgence.
+        </p>
+        <p>Bref, la vie normale d'une infrastructure.</p>
+        <p>Alors forcément, un jour, on décide de faire du ménage.</p>
+        <p>Et je suis plutôt pour. Une configuration firewall n'a pas vocation à devenir un musée.</p>
+        <p>Mais entre nettoyer ce qui ne sert plus et supprimer ce qu'on ne comprend plus, il y a une petite différence.</p>
+        <p><strong>Une différence qui peut coûter cher lorsqu'on la découvre en production.</strong></p>
+
+        <h2 id="noms">OLD, TEMP, TEST… Des noms, pas des preuves</h2>
+        <p>Un objet <code>OLD</code> devrait être ancien.</p>
+        <p>Un objet <code>TEMP</code> devrait être temporaire.</p>
+        <p>Et un objet <code>TEST</code> ne devrait normalement pas concerner la production.</p>
+        <p>Normalement.</p>
+        <p>Sauf qu'en informatique, le temporaire possède parfois une espérance de vie assez remarquable.</p>
+        <p>
+          Une règle ouverte pour une migration de deux semaines peut encore être présente trois ans plus tard.
+          Peut-être parce que le projet a évolué, qu'une application dépend toujours de l'ancien environnement
+          ou que personne n'a confirmé la fin du besoin.
+        </p>
+        <p>Le plus amusant, c'est que ce fameux <code>TEMP</code> peut parfaitement fonctionner et être toujours indispensable.</p>
+        <p>À l'inverse, un objet correctement nommé peut ne plus servir à rien depuis des années.</p>
+        <ArticleQuote>Le nom indique une intention. Pas nécessairement la réalité actuelle.</ArticleQuote>
+        <p>Alors avant de mettre tous les <code>OLD</code> et les <code>TEMP</code> à la corbeille, autant comprendre pourquoi ils sont encore là.</p>
+        <p>Oui, ça prend un peu plus de temps.</p>
+        <p>Mais personnellement, j'aime bien quand la production fonctionne toujours après mon passage.</p>
+
+        <h2 id="ping-logs">Un ping sans réponse et zéro log. On supprime ?</h2>
+        <p>Premier réflexe : tester l'adresse IP.</p>
+        <p>Un ping.</p>
+        <p>Rien.</p>
+        <p>On réessaie.</p>
+        <p>Toujours rien.</p>
+        <p>Bon, le serveur est mort ?</p>
+        <p>Pas forcément.</p>
+        <p>
+          Rien n'oblige un équipement à répondre à l'ICMP. Un filtrage local, une ACL intermédiaire
+          ou simplement le chemin réseau emprunté peuvent expliquer cette absence de réponse.
+        </p>
+        <p>Et même si l'adresse ne correspond plus à une machine active, cela ne prouve pas que l'objet firewall est devenu inutile.</p>
+        <p>On peut compléter avec une recherche DNS, un PTR ou un inventaire d'actifs.</p>
+        <p>Mais là encore, les informations peuvent être anciennes ou incomplètes.</p>
+        <p>Deuxième réflexe : les logs.</p>
+        <p>On recherche les communications associées à l'adresse et aux règles concernées.</p>
+        <p>Et parfois, rien.</p>
+        <p>Zéro événement.</p>
+        <p>Magnifique ! On supprime ?</p>
+        <p>Attendez.</p>
+        <p><strong>Sur quelle période a-t-on cherché ?</strong></p>
+        <p>24 heures ? Une semaine ? Un mois ?</p>
+        <p>Et les règles concernées journalisent-elles réellement les sessions qu'on cherche ?</p>
+        <p>
+          Parce qu'un traitement mensuel, un flux de secours ou une opération de maintenance ponctuelle
+          ne va pas forcément apparaître pendant notre période d'observation.
+        </p>
+        <p>
+          Il faut aussi tenir compte du moment où les sessions sont journalisées :
+          certaines informations ne sont disponibles qu'à la fermeture d'une session.
+        </p>
+        <p>
+          Les journaux montrent des communications observées dans un contexte donné.
+          Ils ne constituent pas un inventaire universel de tout ce qui pourrait encore servir.
+        </p>
+        <ArticleQuote>« Je n'ai pas trouvé de trafic » ne signifie pas « aucun trafic n'existe ».</ArticleQuote>
+        <p>Ça signifie qu'on n'en a pas observé dans les données examinées.</p>
+        <p>Nuance.</p>
+        <p>Elle paraît petite.</p>
+        <p>Elle l'est beaucoup moins quand on vient de couper un traitement trimestriel.</p>
+
+        <h2 id="references">Et si on regardait les références ?</h2>
+        <p>C'est probablement la partie la plus intéressante.</p>
+        <p>Avant de supprimer un objet, j'aimerais savoir où il est utilisé.</p>
+        <p>Prenons un <code>TEMP_SERVER_OLD</code>.</p>
+        <p>On ne le retrouve dans aucune règle de sécurité du périmètre consulté.</p>
+        <p>Parfait ?</p>
+        <p>Pas encore.</p>
+        <p>
+          Il peut appartenir à un groupe d'adresses, être référencé indirectement dans une politique,
+          intervenir dans une règle NAT ou dans d'autres types de politiques, voire exister dans un contexte partagé.
+        </p>
+        <p>
+          Avec une administration centralisée comme Panorama, il faut notamment tenir compte
+          des différents Device Groups, de l'héritage des objets et des politiques.
+        </p>
+        <p>Sinon, on risque d'examiner un morceau de configuration en pensant avoir fait le tour.</p>
+        <p>Et puis il y a les doublons.</p>
+        <p><code>SRV_APP_PROD</code> → <code>10.x.x.x</code></p>
+        <p><code>OLD_SRV_APP</code> → <code>10.x.x.x</code></p>
+        <p>Même adresse IP.</p>
+        <p>Deux objets.</p>
+        <p>On en supprime un ?</p>
+        <p>Pas si vite.</p>
+        <p>Leurs valeurs sont identiques, mais leurs références et leur portée ne le sont pas forcément.</p>
+        <p>L'un peut être utilisé dans une règle, l'autre dans un groupe ou une politique différente.</p>
+        <p>Consolider ces objets est tout à fait envisageable. Mais cela suppose de reprendre correctement leurs références.</p>
+        <TerrainNote context="Security Platform Engineering • Firewall • Configuration">
+          <p>
+            Un doublon de valeur n'est pas automatiquement un doublon d'utilisation.
+            Et un nettoyage d'objets ne doit pas se transformer discrètement en modification de politique de sécurité.
+          </p>
+        </TerrainNote>
+
+        <h2 id="nettoyage">Nettoyer, oui. Jouer à la roulette russe, non.</h2>
+        <p>À la fin de l'analyse, on se retrouve généralement avec plusieurs situations.</p>
+        <p>
+          Des objets sans référence retrouvée dans le périmètre étudié. Des objets toujours référencés,
+          mais sans trafic observé. Des doublons potentiellement consolidables.
+          Des règles temporaires dont il faudrait revalider le besoin.
+        </p>
+        <p>Et puis ceux pour lesquels on ne sait toujours pas.</p>
+        <p>Personnellement, je n'ai aucun problème avec une catégorie <strong>« À investiguer »</strong>.</p>
+        <p>Ce n'est pas un échec.</p>
+        <p>C'est simplement reconnaître que les éléments disponibles ne permettent pas encore de prendre une décision fiable.</p>
+        <p>
+          Parce que l'objectif n'est pas de présenter un tableau Excel avec cinquante suppressions
+          et un joli pourcentage de nettoyage.
+        </p>
+        <p>C'est de retrouver une configuration plus lisible, plus cohérente et surtout plus facile à exploiter.</p>
+        <p>
+          Ensuite, les suppressions validées restent des changements de production : périmètre identifié,
+          sauvegarde, vérifications, possibilité de retour arrière et suivi après déploiement.
+        </p>
+        <p>Et si certains flux ne se manifestent qu'une fois par mois, on en tient compte dans la validation.</p>
+        <p>Personnellement, je préfère éviter le grand nettoyage général un vendredi après-midi.</p>
+        <p>Le vendredi après-midi, j'aime bien quand les firewalls restent tranquilles.</p>
+        <p>Moi aussi, d'ailleurs.</p>
+
+        <h2 id="conclusion">Ce que j'en retiens</h2>
+        <p>Une configuration firewall, ça raconte souvent l'histoire d'une infrastructure.</p>
+        <p>
+          Des migrations, des projets, des urgences, des équipes qui se succèdent
+          et des objets dont le nom a parfois moins bien vieilli que le matériel.
+        </p>
+        <p>Ce n'est pas forcément le signe d'une mauvaise administration.</p>
+        <p>Le problème commence lorsqu'on ne comprend plus ce qu'on administre.</p>
+        <p>Alors oui, nettoyons.</p>
+        <p>Mais sans confondre un objet ancien, un objet sans trafic observé et un objet dont on a suffisamment vérifié l'inutilité.</p>
+        <p><strong>Un nom suspect, c'est un indice.</strong></p>
+        <p><strong>Un ping sans réponse, c'est une observation.</strong></p>
+        <p><strong>Une absence de logs, c'est une information à interpréter.</strong></p>
+        <p>Pas une autorisation de suppression.</p>
+        <p>
+          Alors la prochaine fois que vous tomberez sur un magnifique <code>TEMP_OLD_FINAL_V3</code>,
+          avant de dégainer le bouton <em>Delete</em>, posez-vous une question toute simple :
+        </p>
+        <ArticleQuote>« Si je supprime ce truc, qu'est-ce que je risque de casser ? »</ArticleQuote>
+        <p>Et si la réponse est « normalement rien »…</p>
+        <p>Je pense qu'on peut encore creuser un peu.</p>
+
+        <CarnetCTA />
+        <RelatedArticles
+          articles={[
+            {
+              href: '/articles/cloud-problemes-architecture-dependances',
+              category: 'SECURITY PLATFORM ENGINEERING',
+              title: "Le cloud n'a pas fait disparaître les problèmes d'architecture",
+              description: 'Les dépendances communes à vérifier avant de considérer une architecture comme résiliente.',
+            },
+            {
+              href: '/articles/acces-privilegies-bastion-contournement',
+              category: 'SECURITY PLATFORM ENGINEERING',
+              title: "Un bastion ne sécurise pas les accès qu'on peut contourner",
+              description: 'Un bastion opérationnel ne suffit pas si les accès directs historiques restent possibles.',
+            },
+          ]}
+        />
+      </ArticleLayout>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  body {
+    background: #f8fafc;
+  }
+
+  main {
+    width: min(1320px, calc(100% - 4rem));
+    margin: 0 auto;
+    padding: 3rem 0 5rem;
+  }
+
+  .series-intro {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 1rem;
+    background:
+      linear-gradient(135deg, rgba(124, 58, 237, 0.09), rgba(37, 99, 235, 0.04)),
+      #ffffff;
+    box-shadow: 0 14px 35px rgba(76, 29, 149, 0.07);
+  }
+
+  .series-intro::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #7c3aed, #4f46e5);
+  }
+
+  .series-intro__eyebrow {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #6d28d9;
+  }
+
+  .series-intro p {
+    margin: 0;
+    color: #334155;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 640px) {
+    main {
+      width: min(100% - 2rem, 1320px);
+    }
+
+    .series-intro {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+  }
+</style>

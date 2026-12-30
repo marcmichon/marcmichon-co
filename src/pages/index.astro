@@ -12,7 +12,6 @@ import securityOperationsImage from '../assets/home/secops.png';
 import msspImage from '../assets/home/mssp.png';
 import bastionImage from '../assets/home/bastion-acces-privilegies.png';
 import note013Image from '../assets/home/note-013-outils-qui-nous-protegent.webp';
-import edrAssetsImage from '../assets/home/edr-assets.png';
 import {
     graphSchema,
     personSchema,
@@ -92,6 +91,17 @@ const schema = graphSchema([
                     <a href="/notes-de-terrain" class="see-all">Voir tous les articles →</a>
                 </div>
                 <div class="articles-grid">
+                    <a href="/articles/un-objet-firewall-inutilise-encore-faut-il-le-prouver" class="article-card category-engineering">
+                        <div class="article-image">
+                            <img src="/Images/note-015-objets-firewall.png" alt="Architecture firewall en violet et bleu avec objets, règles et dépendances réseau" width="640" height="360" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="article-content">
+                            <p class="article-category">SECURITY PLATFORM ENGINEERING</p>
+                            <h3>Un objet firewall inutilisé ? Encore faut-il le prouver.</h3>
+                            <p>OLD, TEMP, TEST : avant de supprimer un objet firewall, encore faut-il vérifier ses références, ses dépendances et les limites des logs.</p>
+                            <span>⏱ 6 min de lecture</span>
+                        </div>
+                    </a>
                     <a href="/articles/cloud-problemes-architecture-dependances" class="article-card category-engineering">
                         <div class="article-image">
                             <img src="/Images/Archi_cloud.png" alt="Deux architectures cloud redondantes reliées à une même dépendance critique" width="640" height="360" loading="lazy" decoding="async" />
@@ -123,20 +133,6 @@ const schema = graphSchema([
                             <h3>Un bastion ne sécurise pas les accès qu'on peut contourner</h3>
                             <p>Un bastion opérationnel ne suffit pas si les anciennes règles réseau permettent toujours des connexions directes aux serveurs.</p>
                             <span>⏱ 6 min de lecture</span>
-                        </div>
-                    </a>
-                    <a href="/articles/ce-que-votre-edr-ne-voit-pas" class="article-card category-endpoint">
-                        <div class="article-image">
-                            <Image src={edrAssetsImage} alt="Votre EDR voit-il vraiment tout ?" width={640} quality={82} loading="lazy" decoding="async" />
-                        </div>
-                        <div class="article-content">
-                            <p class="article-category">ENDPOINT SECURITY</p>
-                            <h3>Votre EDR voit-il vraiment tout ?</h3>
-                            <p>
-                                Un EDR protège uniquement les équipements qu'il connaît.
-                                Les équipements absents de la console constituent souvent des angles morts de sécurité.
-                            </p>
-                            <span>⏱ 3 min de lecture</span>
                         </div>
                     </a>
                 </div>

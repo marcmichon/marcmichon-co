@@ -61,6 +61,16 @@ export const collections: NoteCollection[] = [
 
 export const notes: TerrainNote[] = [
 	{
+		id: 'NT-015',
+		href: '/articles/un-objet-firewall-inutilise-encore-faut-il-le-prouver',
+		title: 'Un objet firewall inutilisé ? Encore faut-il le prouver.',
+		description:
+			'OLD, TEMP, TEST : un nom suspect, un ping sans réponse et des logs absents ne suffisent pas à justifier une suppression. Il faut vérifier les références et les dépendances.',
+		readTime: '6 min',
+		date: 'Décembre 2026',
+		collectionId: 'security-platform-engineering',
+	},
+	{
 		id: 'NT-014',
 		href: '/articles/cloud-problemes-architecture-dependances',
 		title: 'Le cloud ne fait pas disparaître les problèmes d’architecture',
