@@ -25,7 +25,8 @@ const pistes = [
     theme: 'cyber',
     titre: 'La cybersécurité est-elle devenue trop compliquée pour être efficace ?',
     description: 'Quand la multiplication des outils et des contrôles finit par compliquer la sécurité elle-même.',
-    statut: 'Sujet envisagé',
+    statut: 'lire la réflexion',
+    href: '/reflexions/cybersecurite-trop-compliquee-pour-etre-efficace/',
   },
   {
     categorie: 'IT & organisations',
@@ -280,4 +281,12 @@ const pistes = [
     .section-heading { align-items: start; flex-direction: column; }
     .section-heading > p { max-width: none; text-align: left; }
   }
+
+  .piste--cyber .piste-lien .piste-statut {
+  color: #047857;
+}
+
+.piste--cyber .piste-lien .piste-statut::after {
+  content: ' →';
+}
 </style>
